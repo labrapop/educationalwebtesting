@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC Exam - Students Club Rajbari</title>
+
+    <style>
+        :root {
+            --primary: #1e90ff;
+            --secondary: #3fa9f5;
+            --bg-dark: #00040a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #000;
+            background-image: 
+                radial-gradient(circle at 50% -20%, rgba(30, 144, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(63, 169, 245, 0.05) 0%, transparent 40%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 8%;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+        }
+        .logo-section { display: flex; align-items: center; gap: 12px; }
+        header img { width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--primary); }
+        header h2 { font-size: 20px; color: #fff; font-weight: 600; }
+        
+      /* --- UPDATED NAV STYLE --- */
+nav {
+    background: rgba(0, 0, 0, 0.95); /* Deep dark background */
+    text-align: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+    backdrop-filter: blur(10px); /* Premium blur effect */
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px; /* Side spacing barano hoyeche */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    display: inline-block; /* Alignment thik rakhar jonno */
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* Hover korle niche line ashar animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+        /* --- CONTENT WRAPPER --- */
+        .wrapper {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .wrapper h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .sub-text {
+            color: var(--secondary);
+            font-size: 14px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Group Card Styles */
+        .group-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .group-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        .group-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(30, 144, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .group-card:hover::before {
+            width: 8px;
+            background: var(--secondary);
+        }
+
+        .group-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .group-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .tag {
+            font-size: 11px;
+            background: rgba(30, 144, 255, 0.2);
+            color: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        .btn-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .group-card:hover .btn-arrow {
+            background: var(--primary);
+            color: #fff;
+            transform: rotate(-45deg);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            opacity: 0.4;
+            font-size: 12px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .group-card {
+            animation: fadeIn 0.6s ease backwards;
+        }
+
+        .group-card:nth-child(2) { animation-delay: 0.1s; }
+        .group-card:nth-child(3) { animation-delay: 0.2s; }
+        .group-card:nth-child(4) { animation-delay: 0.3s; }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-section">
+        <img src="logo.jpg" alt="Logo">
+        <div>
+            <h2>Students Club</h2>
+            <p style="font-size: 12px; color: #888;">Rajbari</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="activities.html">Activities</a>
+    <a href="online_exam.html">Online Exam</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+
+<div class="wrapper">
+    <h2>SSC Examination</h2>
+    <p class="sub-text">Select Your Department</p>
+
+    <a href="ssc_science.html">
+        <div class="group-card">
+            <div class="group-info">
+                <div>
+                    <span class="group-title">SCIENCE</span><br>
+                    <span class="tag">Physics, Chemistry, Biology</span>
+                </div>
+            </div>
+            <div class="btn-arrow">→</div>
+        </div>
+    </a>
+
+    <a href="ssc_humanities.html">
+        <div class="group-card">
+            <div class="group-info">
+                <div>
+                    <span class="group-title">HUMANITIES</span><br>
+                    <span class="tag">History, Civics, Geography</span>
+                </div>
+            </div>
+            <div class="btn-arrow">→</div>
+        </div>
+    </a>
+
+    <a href="ssc_commerce.html">
+        <div class="group-card">
+            <div class="group-info">
+                <div>
+                    <span class="group-title">COMMERCE</span><br>
+                    <span class="tag">Accounting, Finance, Management</span>
+                </div>
+            </div>
+            <div class="btn-arrow">→</div>
+        </div>
+    </a>
+</div>
+
+
+<footer>
+    <p>© 2026 Developed with ❤️ by Arif & Labib | Students Club Rajbari</p>
+</footer>
+
+</body>
+</html>

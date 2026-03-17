@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Club - Rajbari</title>
+
+    <style>
+        :root {
+            --primary: #1e90ff;
+            --secondary: #3fa9f5;
+            --bg-dark: #00040a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: #000;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(30, 144, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(63, 169, 245, 0.1) 0%, transparent 40%);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(30, 144, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 15px rgba(30, 144, 255, 0.5);
+        }
+        
+        /* Students Club lekha ta ekhon simple white */
+        header h2 { 
+            font-size: 24px; 
+            color: #ffffff; 
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+               /* --- UPDATED NAV STYLE --- */
+nav {
+    background: rgba(0, 0, 0, 0.95); /* Deep dark background */
+    text-align: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+    backdrop-filter: blur(10px); /* Premium blur effect */
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px; /* Side spacing barano hoyeche */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    display: inline-block; /* Alignment thik rakhar jonno */
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* Hover korle niche line ashar animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+        /* --- HERO SLIDER --- */
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+        .slide.active { opacity: 1; }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(30%) contrast(1.1);
+        }
+        .slide-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 85%;
+            animation: fadeInUp 1.5s ease-out;
+        }
+        .slide-text h1 {
+            font-size: clamp(32px, 6vw, 64px);
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #ffffff; /* Slider er vitorer heading o white */
+        }
+        .slide-text p { font-size: 20px; color: var(--secondary); font-weight: 300; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translate(-50%, -40%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        /* --- SECTIONS --- */
+        .section {
+            padding: 100px 10%;
+            text-align: center;
+        }
+        .box {
+            background: var(--glass);
+            margin: 40px auto;
+            border-radius: 24px;
+            padding: 60px 40px;
+            max-width: 900px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transition: 0.5s;
+        }
+        .box:hover {
+            border-color: rgba(30, 144, 255, 0.5);
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-10px);
+        }
+
+        .section-header {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #b0b0b0;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 45px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(30, 144, 255, 0.3);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(30, 144, 255, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #050505;
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .footer-credit { font-size: 14px; opacity: 0.4; margin-top: 20px; letter-spacing: 1px; }
+
+        /* --- RESPONSIVE --- */
+        @media(max-width: 768px){
+            header { flex-direction: column; gap: 10px; }
+            .section { padding: 60px 5%; }
+            .box { padding: 40px 20px; }
+            nav a { margin: 0 8px; font-size: 11px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-section">
+        <img src="logo.jpg" alt="Logo">
+        <div>
+            <h2>Students Club</h2>
+            <p style="color: #888;">Rajbari</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="activities.html">Activities</a>
+    <a href="online_exam.html">Online Exam</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="slider">
+    <div class="slide active">
+        <img src="h.png">
+        <div class="slide-text">
+            <h1>Elevate Your Skills</h1>
+            <p>Students Club Rajbari: Together We Grow</p>
+        </div>
+    </div>
+    <div class="slide">
+        <img src="h.png">
+        <div class="slide-text">
+            <h1>Build Your Future</h1>
+            <p>নতুন সম্ভাবনার পথে আপনার বিশ্বস্ত সাথী</p>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <h2 class="section-header">Welcome to Our Club</h2>
+    <p class="description" style="margin-top: 20px;">
+        আমাদের লক্ষ্য হলো শিক্ষার্থীদের আধুনিক প্রযুক্তির সাথে পরিচয় করিয়ে দেওয়া এবং নেতৃত্বের গুণাবলী বিকশিত করা। 
+        রাজবাড়ীর সকল সৃজনশীল শিক্ষার্থীদের জন্য এটি একটি উন্মুক্ত প্ল্যাটফর্ম।
+    </p>
+    <a href="#" class="btn">Join Our Community</a>
+</section>
+
+<section class="section box">
+    <h2 class="section-header">About Our Journey</h2>
+    <p class="description">
+        <b>Students Club Rajbari</b> একটি অলাভজনক সংগঠন। আমরা বিশ্বাস করি একা শেখার চেয়ে দলগতভাবে শেখা অনেক বেশি ফলপ্রসূ। 
+        এখানে ফ্রিতে স্কিল শেয়ারিং সেশন এবং মেন্টরশিপের সুযোগ রয়েছে।
+    </p>
+    <a href="about.html" class="btn" style="background:transparent; border: 2px solid rgba(255,255,255,0.3); box-shadow: none;">Read Our Story</a>
+</section>
+
+<section class="section box" style="background: linear-gradient(145deg, rgba(30,144,255,0.05), rgba(0,0,0,0));">
+    <h2 class="section-header">Smart Exam Portal</h2>
+    <p class="description">
+        আপনার মেধা যাচাই করতে অংশ নিন আমাদের অনলাইন কুইজ ও পরীক্ষায়। খুব শীঘ্রই বিষয়ভিত্তিক নতুন সব 
+        পরীক্ষা যুক্ত করা হচ্ছে। এখনই নিজের অবস্থান দেখে নিন।
+    </p>
+    <a href="online_exam.html" class="btn">Start Your Exam</a>
+</section>
+
+<footer>
+    <div style="margin-bottom: 20px;">
+        <p style="font-size: 18px; font-weight: 600; color: var(--primary);">Contact Us</p>
+        <p style="opacity: 0.7;">Email: studentsclubrajbari@gmail.com</p>
+        <p style="opacity: 0.7;">Location: Rajbari, Bangladesh</p>
+    </div>
+    <p class="footer-credit">© 2026 Developed with ❤️ by Arif & Labib | Students Club Rajbari</p>
+</footer>
+
+<script>
+    let slides = document.querySelectorAll(".slide");
+    let current = 0;
+    
+    function nextSlide() {
+        slides[current].classList.remove("active");
+        current = (current + 1) % slides.length;
+        slides[current].classList.add("active");
+    }
+    setInterval(nextSlide, 5000);
+</script>
+
+</body>
+</html>

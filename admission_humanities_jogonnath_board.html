@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jagannath University - Students Club</title>
+
+    <style>
+        :root {
+            --primary: #1e90ff;
+            --secondary: #3fa9f5;
+            --bg-dark: #00040a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #000;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(30, 144, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(63, 169, 245, 0.05) 0%, transparent 40%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 8%;
+            background: #000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        header img { width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--primary); }
+        header h2 { font-size: 20px; color: #fff; }
+
+                     /* --- UPDATED NAV STYLE --- */
+nav {
+    background: rgba(0, 0, 0, 0.95); /* Deep dark background */
+    text-align: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+    backdrop-filter: blur(10px); /* Premium blur effect */
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px; /* Side spacing barano hoyeche */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    display: inline-block; /* Alignment thik rakhar jonno */
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* Hover korle niche line ashar animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+        /* --- WRAPPER --- */
+        .wrapper {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .wrapper h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .sub-title {
+            color: var(--secondary);
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        /* --- BOARD QUESTION LIST --- */
+        .subjects-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .subject {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px 25px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 500;
+            color: #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            text-align: left;
+        }
+
+        .subject::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        .subject:hover {
+            background: rgba(30, 144, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+
+        .subject:hover::before {
+            width: 6px;
+            background: var(--secondary);
+        }
+
+        .serial-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--secondary);
+        }
+
+        /* --- FLOATING BACK BUTTON --- */
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+            cursor: pointer;
+            z-index: 2000;
+            transition: 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            background: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.4;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .subject { font-size: 15px; padding: 15px; }
+            .wrapper h2 { font-size: 20px; }
+            .back-btn { bottom: 20px; right: 20px; width: 45px; height: 45px; font-size: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg">
+    <div>
+        <h2>Students Club</h2>
+        <p style="font-size: 11px; opacity: 0.6;">Rajbari</p>
+    </div>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="activities.html">Activities</a>
+    <a href="online_exam.html">Online Exam</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="wrapper">
+    <h2>SELECT FOR EXAM</h2>
+    <span class="sub-title">JAGANNATH UNIVERSITY BOARD QUESTIONS</span>
+
+    <div class="subjects-container">
+        <a href="#"><div class="subject"><span class="serial-dot"></span> জগন্নাথ বোর্ড ২০২০-২০ ২০২১</div></a>
+        <a href="#"><div class="subject"><span class="serial-dot"></span> জগন্নাথ বোর্ড ২০২১-২০২২</div></a>
+        <a href="#"><div class="subject"><span class="serial-dot"></span> জগন্নাথ বোর্ড ২০২২-২০২৩</div></a>
+        <a href="#"><div class="subject"><span class="serial-dot"></span> জগন্নাথ বোর্ড ২০২৩-২০২৪</div></a>
+    </div>
+</div>
+
+<div class="back-btn" onclick="history.back()">←</div>
+
+<footer>
+    <p>© 2026 Students Club Rajbari | Education for Excellence</p>
+</footer>
+
+</body>
+</html>

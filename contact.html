@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Students Club Rajbari</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+a{
+    text-decoration: none;
+}
+
+body{
+    background: linear-gradient(135deg, #000000, #001f3f);
+    color:#fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 20px;
+    background:#000;
+}
+header img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border: 2px solid #3fa9f5;
+}
+header h2{font-size:22px;}
+header p{font-size:14px;opacity:0.8;}
+
+      /* --- UPDATED NAV STYLE --- */
+nav {
+    background: rgba(0, 0, 0, 0.95); /* Deep dark background */
+    text-align: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+    backdrop-filter: blur(10px); /* Premium blur effect */
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px; /* Side spacing barano hoyeche */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    display: inline-block; /* Alignment thik rakhar jonno */
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* Hover korle niche line ashar animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* CONTACT SECTION */
+.contact-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.contact-card {
+    background: rgba(0, 31, 63, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(63, 169, 245, 0.3);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.contact-card h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #3fa9f5;
+}
+
+.contact-card p {
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: transform 0.2s, background 0.3s;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.facebook {
+    background: #1877F2;
+}
+
+.email {
+    background: #ea4335;
+}
+
+.location {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #3fa9f5;
+}
+
+/* FOOTER */
+footer{
+    background:#000;
+    text-align:center;
+    padding:20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+@media(max-width: 600px) {
+    nav a { margin: 0 8px; font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Logo">
+    <div>
+        <h2>Students Club</h2>
+        <p>Rajbari</p>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="activities.html">Activities</a>
+    <a href="online_exam.html">Online Exam</a>
+    <a href="contact.html" style="color:#3fa9f5;">Contact</a>
+</nav>
+
+<main class="contact-container">
+    <div class="contact-card">
+        <h2>Contact Us</h2>
+        <p>আমাদের সাথে যোগাযোগ করতে নিচের মাধ্যমগুলো ব্যবহার করুন</p>
+        
+        <div class="contact-links">
+            <a href="https://www.facebook.com/risinghumanitiesclub" target="_blank" class="btn facebook">
+                <i class="fab fa-facebook-f"></i> Facebook Page
+            </a>
+
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=labibf390@gmail.com" target="_blank" class="btn email">
+    <i class="fas fa-envelope"></i> Send Email
+</a>
+        </div>
+
+        <div class="location">
+            <i class="fas fa-map-marker-alt"></i> Rajbari, Bangladesh
+        </div>
+    </div>
+</main>
+
+<footer>
+    © Created by Arif & Labib From Rajbari
+</footer>
+
+</body>
+</html>

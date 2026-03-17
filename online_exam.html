@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Exam - Students Club Rajbari</title>
+
+    <style>
+        :root {
+            --primary: #1e90ff;
+            --secondary: #3fa9f5;
+            --premium-gold: #ffd700;
+            --bg-dark: #00040a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(30, 144, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(63, 169, 245, 0.05) 0%, transparent 40%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; }
+
+        /* --- HEADER & NAV (Same as Home) --- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 8%;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+        }
+        .logo-section { display: flex; align-items: center; gap: 12px; }
+        header img { width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--primary); }
+        header h2 { font-size: 20px; color: #fff; font-weight: 600; }
+        
+              /* --- UPDATED NAV STYLE --- */
+nav {
+    background: rgba(0, 0, 0, 0.95); /* Deep dark background */
+    text-align: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+    backdrop-filter: blur(10px); /* Premium blur effect */
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px; /* Side spacing barano hoyeche */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    display: inline-block; /* Alignment thik rakhar jonno */
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* Hover korle niche line ashar animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+        /* --- EXAM WRAPPER --- */
+        .wrapper {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .wrapper h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        /* Subject Cards */
+        .subject-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        .subject-card:hover {
+            background: rgba(30, 144, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateX(10px);
+            box-shadow: -5px 0 20px rgba(30, 144, 255, 0.2);
+        }
+        .subject-info { display: flex; align-items: center; gap: 20px; }
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;            justify-content: center;
+            font-weight: bold;
+            color: var(--secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .subject-title { font-size: 20px; font-weight: 600; color: #eee; }
+        .arrow { font-size: 20px; opacity: 0.5; }
+
+        /* --- PREMIUM SUBSCRIPTION SECTION --- */
+        .premium-section {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.05), rgba(0, 0, 0, 1));
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            padding: 50px 30px;
+            margin: 80px auto;
+            border-radius: 30px;
+            max-width: 850px;
+            position: relative;
+            overflow: hidden;
+        }
+        .premium-section::before {
+            content: 'PREMIUM';
+            position: absolute;
+            top: -10px;
+            right: -20px;
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(255, 215, 0, 0.03);
+            pointer-events: none;
+        }
+        .premium-header h3 {
+            color: var(--premium-gold);
+            font-size: 26px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .premium-list {
+            list-style: none;
+            margin: 25px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            text-align: left;
+        }
+        .premium-list li {
+            font-size: 15px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .premium-list li::before { content: '✦'; color: var(--premium-gold); }
+        
+        .premium-btn {
+            background: var(--premium-gold);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 14px;
+            display: inline-block;
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+        }
+        .premium-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.5;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media(max-width: 600px) {
+            .subject-card { padding: 15px; }
+            .subject-title { font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-section">
+        <img src="logo.jpg" alt="Logo">
+        <div>
+            <h2>Students Club</h2>
+            <p style="font-size: 12px; color: #888;">Rajbari</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="activities.html">Activities</a>
+    <a href="online_exam.html">Online Exam</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="wrapper">
+    <h2>Select Category</h2>
+
+    <a href="ssc.html">
+        <div class="subject-card">
+            <div class="subject-info">
+                <div class="icon-circle">01</div>
+                <span class="subject-title">SSC Examination</span>
+            </div>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="hsc.html">
+        <div class="subject-card">
+            <div class="subject-info">
+                <div class="icon-circle">02</div>
+                <span class="subject-title">HSC Examination</span>
+            </div>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="admission_select.html">
+        <div class="subject-card">
+            <div class="subject-info">
+                <div class="icon-circle">03</div>
+                <span class="subject-title">University Admission</span>
+            </div>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="quiz.html">
+        <div class="subject-card">
+            <div class="subject-info">
+                <div class="icon-circle">04</div>
+                <span class="subject-title">Quiz Competition</span>
+            </div>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <div class="premium-section">
+        <div class="premium-header">
+            <h3>Premium Subscription</h3>
+            <p style="color: #aaa;">Unlock your full potential with exclusive features</p>
+        </div>
+        <ul class="premium-list">
+            <li>Unlimited Mock Tests</li>
+            <li>Detailed Answer Explanations</li>
+            <li>Performance Analysis PDF</li>
+            <li>Priority Mentor Support</li>
+            <li>Ad-free Experience</li>
+            <li>Early Access to Results</li>
+        </ul>
+        <a href="subscription.html" class="premium-btn">UPGRADE TO PREMIUM</a>
+        <p style="margin-top: 15px; font-size: 12px; color: var(--premium-gold); opacity: 0.7;">Starting from only 99 BDT / Month</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Developed with ❤️ by Arif & Labib | Students Club Rajbari</p>
+</footer>
+
+</body>
+</html>

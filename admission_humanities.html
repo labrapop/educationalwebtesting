@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Selection - Students Club Rajbari</title>
+
+    <style>
+        :root {
+            --primary: #1e90ff;
+            --secondary: #3fa9f5;
+            --bg-dark: #00040a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #000;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(30, 144, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(63, 169, 245, 0.05) 0%, transparent 40%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 8%;
+            background: #000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        header img { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--primary); }
+        header h2 { font-size: 22px; color: #fff; }
+        header p { font-size: 13px; color: #888; }
+
+        /* --- UPDATED NAV STYLE --- */
+nav {
+    background: rgba(0, 0, 0, 0.95); /* Deep dark background */
+    text-align: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(30, 144, 255, 0.2);
+    backdrop-filter: blur(10px); /* Premium blur effect */
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px; /* Side spacing barano hoyeche */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    display: inline-block; /* Alignment thik rakhar jonno */
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* Hover korle niche line ashar animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+        /* --- WRAPPER --- */
+        .wrapper {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .wrapper h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .sub-title {
+            color: var(--secondary);
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        /* --- SUBJECT/UNIVERSITY CARDS --- */
+        .subjects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .subject {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #eee;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        .subject:hover {
+            background: rgba(30, 144, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(30, 144, 255, 0.2);
+            color: #fff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.4;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .wrapper h2 { font-size: 22px; }
+            .subjects-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Logo">
+    <div>
+        <h2>Students Club</h2>
+        <p>Rajbari, Bangladesh</p>
+    </div>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="activities.html">Activities</a>
+    <a href="online_exam.html">Online Exam</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="wrapper">
+    <h2>SELECT FOR EXAM</h2>
+    <span class="sub-title">UNIVERSITY ADMISSION</span>
+
+    <div class="subjects-container">
+        <a href="admission_humanities_dhaka_board.html"> 
+            <div class="subject">ঢাকা বিশ্ববিদ্যালয়</div>
+        </a>
+
+        <a href="admission_humanities_cottogram_board.html"> 
+            <div class="subject">চট্টগ্রাম বিশ্ববিদ্যালয়</div>
+        </a>
+
+        <a href="admission_humanities_rajshahi_board.html"> 
+            <div class="subject">রাজশাহী বিশ্ববিদ্যালয়</div>
+        </a>
+
+        <a href="admission_humanities_jogonnath_board.html"> 
+            <div class="subject">জগন্নাথ বিশ্ববিদ্যালয়</div>
+        </a>
+
+        <a href="admission_humanities_jahangirnogor_board.html"> 
+            <div class="subject">জাহাঙ্গীরনগর বিশ্ববিদ্যালয়</div>
+        </a>
+
+        <a href="admission_humanities_guccho_board.html"> 
+            <div class="subject">গুচ্ছভুক্ত বিশ্ববিদ্যালয়</div>
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Developed with ❤️ by Arif & Labib | Students Club Rajbari</p>
+</footer>
+
+</body>
+</html>
